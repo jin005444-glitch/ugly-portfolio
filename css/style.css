@@ -2673,7 +2673,7 @@ body.menu-open .menu-link { opacity: 1; transform: none; }
 .feature-tile--icons  { flex: 1.198 1 0%; max-width: 586px; }
 .feature-tile--appicon { flex: 1.237 1 0%; max-width: 730px; }
 .feature-tile--can    { flex: 1.778 1 0%; max-width: 1920px; }
-.feature-tile--can-watermelon { flex: 0 1 28rem; max-width: 28rem; }
+.feature-tile--can-watermelon { flex: .667 1 0%; max-width: 1080px; }
 .feature-tile--mascot { flex: 1.235 1 0%; max-width: 347px; }
 .feature-tile--colors { flex: 3.797 1 0%; max-width: 991px; }
 
