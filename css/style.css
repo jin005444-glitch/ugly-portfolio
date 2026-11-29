@@ -2650,12 +2650,12 @@ body.menu-open .menu-link { opacity: 1; transform: none; }
   width: 100%;
   height: auto;
   background: transparent;
-  border-radius: clamp(10px, 1.2vw, 18px);
+  border-radius: clamp(16px, 2vw, 28px);
 }
 .feature-tile:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 20px;
+  border-radius: 30px;
 }
 
 @media (hover: hover) {
@@ -2673,6 +2673,7 @@ body.menu-open .menu-link { opacity: 1; transform: none; }
 .feature-tile--icons  { flex: 1.198 1 0%; max-width: 586px; }
 .feature-tile--appicon { flex: 1.237 1 0%; max-width: 730px; }
 .feature-tile--can    { flex: 1.778 1 0%; max-width: 1920px; }
+.feature-tile--can-watermelon { flex: 0 1 28rem; max-width: 28rem; }
 .feature-tile--mascot { flex: 1.235 1 0%; max-width: 347px; }
 .feature-tile--colors { flex: 3.797 1 0%; max-width: 991px; }
 
