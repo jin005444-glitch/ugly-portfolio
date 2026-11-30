@@ -2650,12 +2650,12 @@ body.menu-open .menu-link { opacity: 1; transform: none; }
   width: 100%;
   height: auto;
   background: transparent;
-  border-radius: clamp(22px, 2.6vw, 40px);
+  border-radius: 0;
 }
 .feature-tile:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 42px;
+  border-radius: 0;
 }
 
 @media (hover: hover) {
