@@ -2671,7 +2671,7 @@ body.menu-open .menu-link { opacity: 1; transform: none; }
 .feature-tile--pack   { flex: 1.414 1 0%; }
 .feature-tile--logo   { flex: 2.395 1 0%; }
 .feature-tile--logo-cream { flex: 1.783 1 0%; }
-.feature-tile--icons  { flex: 1.198 1 0%; }
+.feature-tile--icons  { flex: 1.23 1 0%; }
 .feature-tile--appicon { flex: 1.237 1 0%; }
 .feature-tile--can    { flex: 1.778 1 0%; }
 .feature-tile--can-watermelon { flex: .667 1 0%; }
