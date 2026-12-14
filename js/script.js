@@ -1,12 +1,11 @@
 /* ============================================================
    UGLY — PORTFOLIO 2026
-   Vanilla JS: curtain, navigation, reveals, work viewer,
-   contact brief, page transitions, custom cursor.
+   Vanilla JS: curtain, navigation, work viewer, contact brief
+   and page transitions. No custom cursor, no scroll reveals.
    ============================================================ */
 (() => {
   'use strict';
 
-  const doc = document.documentElement;
   const body = document.body;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -96,6 +95,12 @@
   const menuClose = document.querySelector('.menu-close');
   let menuOpen = false;
   let lastFocused = null;
+  let menuInertTargets = [];
+
+  if (menuPanel) {
+    menuPanel.inert = true;
+    menuPanel.setAttribute('aria-hidden', 'true');
+  }
 
   function getMenuFocusables() {
     if (!menuPanel) return [];
@@ -107,7 +112,10 @@
     menuOpen = true;
     lastFocused = document.activeElement;
     body.classList.add('menu-open', 'is-locked');
+    menuPanel.inert = false;
     menuPanel.setAttribute('aria-hidden', 'false');
+    menuInertTargets = [document.querySelector('main'), document.querySelector('.site-foot'), document.querySelector('.site-head')].filter(Boolean);
+    menuInertTargets.forEach(el => { el.inert = true; });
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     window.setTimeout(() => {
       const focusables = getMenuFocusables();
@@ -119,7 +127,10 @@
     if (!menuPanel || !menuOpen) return;
     menuOpen = false;
     body.classList.remove('menu-open', 'is-locked');
+    menuPanel.inert = true;
     menuPanel.setAttribute('aria-hidden', 'true');
+    menuInertTargets.forEach(el => { el.inert = false; });
+    menuInertTargets = [];
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     if (restoreFocus) {
       const target = lastFocused && lastFocused !== document.body && typeof lastFocused.focus === 'function'
@@ -158,43 +169,6 @@
   });
 
   /* ----------------------------------------------------------
-     SCROLL REVEALS
-     ---------------------------------------------------------- */
-  const revealEls = [...document.querySelectorAll('.reveal')];
-
-  if (revealEls.length) {
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      revealEls.forEach(el => el.classList.add('is-in'));
-    } else {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-
-      const viewportH = window.innerHeight;
-      const aboveFold = [];
-
-      revealEls.forEach(el => {
-        if (el.getBoundingClientRect().top < viewportH * 0.94) {
-          aboveFold.push(el);
-        } else {
-          io.observe(el);
-        }
-      });
-
-      window.setTimeout(() => {
-        aboveFold.forEach((el, i) => {
-          window.setTimeout(() => el.classList.add('is-in'), i * 70);
-        });
-      }, 420);
-    }
-  }
-
-  /* ----------------------------------------------------------
      WORK — GRID / INDEX TOGGLE
      ---------------------------------------------------------- */
   const workGrid = document.getElementById('work-grid');
@@ -226,10 +200,10 @@
   const workTriggers = [...document.querySelectorAll('.work-trigger')];
 
   /* ----------------------------------------------------------
-     WORK — COUNTS + GALLERY MOTION
+     WORK — COUNTS
      Work.html is the single source of truth. The gallery page
-     counts its own items; other pages read Work.html once, so
-     adding a piece updates every "27" without extra edits.
+     counts every openable piece; other pages read Work.html once,
+     so adding a piece updates every count without extra edits.
      ---------------------------------------------------------- */
   const workTotalEls = [...document.querySelectorAll('[data-work-total]')];
 
@@ -239,7 +213,7 @@
   }
 
   if (workTotalEls.length) {
-    const localTotal = document.querySelectorAll('.work-item').length;
+    const localTotal = document.querySelectorAll('.work-trigger').length;
     if (localTotal) {
       paintWorkTotal(localTotal);
     } else {
@@ -251,64 +225,11 @@
         .then(html => {
           const total = new DOMParser()
             .parseFromString(html, 'text/html')
-            .querySelectorAll('.work-item').length;
+            .querySelectorAll('.work-trigger').length;
           paintWorkTotal(total);
         })
         .catch(() => { /* keep the hard-coded fallback */ });
     }
-  }
-
-  /* Pointer-tracked tilt + sheen. Skipped for touch and reduced motion. */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-  if (!reduceMotion && finePointer.matches) {
-    workTriggers.forEach(btn => {
-      const media = btn.querySelector('.work-media');
-      if (!media) return;
-
-      let frame = 0;
-      let px = 0;
-      let py = 0;
-
-      const apply = () => {
-        frame = 0;
-        const rect = media.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = clamp((px - rect.left) / rect.width, 0, 1);
-        const ny = clamp((py - rect.top) / rect.height, 0, 1);
-        media.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
-        media.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
-        media.style.setProperty('--ry', ((nx - .5) * 8).toFixed(2) + 'deg');
-        media.style.setProperty('--rx', ((.5 - ny) * 7).toFixed(2) + 'deg');
-      };
-
-      const track = event => {
-        if (event.pointerType && event.pointerType !== 'mouse') return;
-        px = event.clientX;
-        py = event.clientY;
-        if (!frame) frame = requestAnimationFrame(apply);
-      };
-
-      const reset = immediate => {
-        if (frame) { cancelAnimationFrame(frame); frame = 0; }
-        media.style.setProperty('--mx', '50%');
-        media.style.setProperty('--my', '50%');
-        media.style.setProperty('--rx', '0deg');
-        media.style.setProperty('--ry', '0deg');
-        if (immediate) {
-          media.style.transition = 'none';
-          void media.offsetWidth;
-          media.style.transition = '';
-        }
-      };
-
-      btn.addEventListener('pointerenter', track, { passive: true });
-      btn.addEventListener('pointermove', track, { passive: true });
-      btn.addEventListener('pointerleave', () => reset(false), { passive: true });
-      btn.addEventListener('blur', () => reset(false));
-      btn.__tiltReset = reset;
-    });
   }
 
   if (lightbox && lightboxImg && workTriggers.length) {
@@ -462,7 +383,7 @@
         lightboxImg.style.height = '';
         lightboxImg.style.left = '';
         lightboxImg.style.top = '';
-        lightboxImg.removeAttribute('src');
+        lightboxImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
         void lightboxImg.offsetWidth;
         lightboxImg.style.transition = '';
         busy = false;
@@ -473,10 +394,7 @@
     }
 
     workTriggers.forEach((btn, i) => {
-      btn.addEventListener('click', () => {
-        if (btn.__tiltReset) btn.__tiltReset(true);
-        openLightbox(i);
-      });
+      btn.addEventListener('click', () => openLightbox(i));
     });
 
     lightboxClose?.addEventListener('click', closeLightbox);
@@ -639,47 +557,4 @@
     }
   });
 
-  /* ----------------------------------------------------------
-     CUSTOM CURSOR
-     ---------------------------------------------------------- */
-  const cursor = document.querySelector('.cursor');
-  const dot = document.querySelector('.cursor-dot');
-
-  if (cursor && dot && window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-    let started = false;
-
-    function placeDot() {
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    }
-
-    function render() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      cursor.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      window.requestAnimationFrame(render);
-    }
-
-    window.addEventListener('mousemove', event => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-      placeDot();
-      if (!started) {
-        started = true;
-        ringX = mouseX;
-        ringY = mouseY;
-        // Only take over from the native pointer once it actually moves.
-        doc.classList.add('has-cursor');
-        window.requestAnimationFrame(render);
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseover', event => {
-      const interactive = event.target.closest('a, button, input, select, textarea, label, .work-trigger, [data-cursor], [data-kb-canvas]');
-      cursor.classList.toggle('is-active', Boolean(interactive));
-    });
-  }
 })();
