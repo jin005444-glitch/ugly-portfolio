@@ -191,6 +191,8 @@
      ---------------------------------------------------------- */
   const lightbox = document.querySelector('.lightbox');
   const lightboxImg = document.querySelector('.lightbox-img');
+  const lightboxVideo = document.querySelector('.lightbox-video');
+  const lightboxPlay = document.querySelector('[data-lightbox-play]');
   const lightboxIndexEl = document.querySelector('[data-lightbox-index]');
   const lightboxTitleEl = document.querySelector('[data-lightbox-title]');
   const lightboxTagEl = document.querySelector('[data-lightbox-tag]');
@@ -233,6 +235,7 @@
   }
 
   if (lightbox && lightboxImg && workTriggers.length) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const items = workTriggers.map(btn => {
       const img = btn.querySelector('img');
       return {
@@ -242,6 +245,7 @@
         alt: img.alt || btn.dataset.title || 'Artwork',
         title: btn.dataset.title || 'Untitled',
         tag: btn.dataset.tag || 'Selected work',
+        video: btn.dataset.video || '',
         w: img.naturalWidth || Number(img.getAttribute('width')) || 1,
         h: img.naturalHeight || Number(img.getAttribute('height')) || 1
       };
@@ -257,6 +261,8 @@
     let busy = false;
     let lastTrigger = null;
     let swapTimer = 0;
+    let swapRequest = 0;
+    let videoTimer = 0;
     let inertTargets = [];
 
     function metrics(item) {
@@ -275,11 +281,90 @@
       return m;
     }
 
+    function placeVideo(item) {
+      if (!lightboxVideo) return;
+      const m = metrics(item);
+      lightboxVideo.style.width = m.w + 'px';
+      lightboxVideo.style.height = m.h + 'px';
+      lightboxVideo.style.left = (window.innerWidth - m.w) / 2 + 'px';
+      lightboxVideo.style.top = (window.innerHeight - m.h) / 2 - (window.innerHeight * 0.015) + 'px';
+    }
+
     function updateLabels() {
       const item = items[current];
       if (lightboxIndexEl) lightboxIndexEl.textContent = String(current + 1).padStart(2, '0');
       if (lightboxTitleEl) lightboxTitleEl.textContent = item.title;
       if (lightboxTagEl) lightboxTagEl.textContent = item.tag;
+    }
+
+    function updatePlayLabel() {
+      if (!lightboxPlay || !lightboxVideo) return;
+      const playing = !lightboxVideo.paused && !lightboxVideo.ended;
+      lightboxPlay.textContent = playing ? 'Pause' : 'Play';
+      lightboxPlay.setAttribute('aria-label', playing ? 'Pause motion' : 'Play motion');
+    }
+
+    function syncPlayButton(item) {
+      if (!lightboxPlay) return;
+      const hasVideo = Boolean(item && item.video);
+      if (!hasVideo && document.activeElement === lightboxPlay) {
+        lightboxClose?.focus({ preventScroll: true });
+      }
+      lightboxPlay.hidden = !hasVideo;
+      if (hasVideo) updatePlayLabel();
+    }
+
+    function hideVideo() {
+      window.clearTimeout(videoTimer);
+      if (!lightboxVideo) return;
+      lightboxVideo.pause();
+      lightboxVideo.classList.remove('is-active');
+      lightboxVideo.setAttribute('aria-hidden', 'true');
+      updatePlayLabel();
+    }
+
+    function prepareVideo(item) {
+      if (!lightboxVideo || !item.video) return;
+      if (lightboxVideo.getAttribute('data-src') !== item.video) {
+        lightboxVideo.setAttribute('data-src', item.video);
+        lightboxVideo.poster = item.src;
+        lightboxVideo.setAttribute('aria-label', `${item.title} — looping 3D animation`);
+        lightboxVideo.src = item.video;
+      }
+      lightboxVideo.muted = true;
+      lightboxVideo.preload = 'auto';
+      try { lightboxVideo.currentTime = 0; } catch (error) { /* metadata not ready yet */ }
+      placeVideo(item);
+    }
+
+    function revealVideo(item, delay) {
+      if (!lightboxVideo || !item.video) return;
+      window.clearTimeout(videoTimer);
+      const show = () => {
+        if (!isOpen || items[current] !== item) return;
+        placeVideo(item);
+        lightboxVideo.classList.add('is-active');
+        lightboxVideo.setAttribute('aria-hidden', 'false');
+        if (!reduceMotion.matches) {
+          const attempt = lightboxVideo.play();
+          if (attempt && attempt.catch) attempt.catch(() => updatePlayLabel());
+        }
+        updatePlayLabel();
+      };
+      if (reduceMotion.matches || !delay) show();
+      else videoTimer = window.setTimeout(show, delay);
+    }
+
+    function togglePlayback() {
+      if (!lightboxVideo) return;
+      const item = items[current];
+      if (!item.video) return;
+      if (lightboxVideo.paused) {
+        const attempt = lightboxVideo.play();
+        if (attempt && attempt.catch) attempt.catch(() => updatePlayLabel());
+      } else {
+        lightboxVideo.pause();
+      }
     }
 
     function openLightbox(i) {
@@ -321,6 +406,16 @@
       lightboxImg.style.transition = '';
       lightboxImg.style.transform = 'translate(0, 0) scale(1)';
 
+      // A 3D loop rides in on its poster still: the plate lands first,
+      // then the moving image fades over it. Reduced-motion visitors
+      // keep the still until they press Play.
+      hideVideo();
+      syncPlayButton(item);
+      if (item.video) {
+        prepareVideo(item);
+        revealVideo(item, 380);
+      }
+
       window.setTimeout(() => {
         lightboxClose?.focus({ preventScroll: true });
       }, 80);
@@ -330,27 +425,32 @@
       if (busy) return;
       current = (i + items.length) % items.length;
       const item = items[current];
+      const request = ++swapRequest;
       updateLabels();
+      hideVideo();
+      syncPlayButton(item);
 
       window.clearTimeout(swapTimer);
       lightboxImg.style.opacity = '0';
       lightboxImg.style.transform = 'scale(.985)';
 
+      const showStill = () => {
+        if (request !== swapRequest) return;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        place(item);
+        lightboxImg.style.transform = 'scale(1)';
+        lightboxImg.style.opacity = '1';
+        if (item.video) {
+          prepareVideo(item);
+          revealVideo(item, 220);
+        }
+      };
+
       swapTimer = window.setTimeout(() => {
         const probe = new Image();
-        probe.onload = () => {
-          lightboxImg.src = item.src;
-          lightboxImg.alt = item.alt;
-          place(item);
-          lightboxImg.style.transform = 'scale(1)';
-          lightboxImg.style.opacity = '1';
-        };
-        probe.onerror = () => {
-          lightboxImg.src = item.src;
-          place(item);
-          lightboxImg.style.transform = 'scale(1)';
-          lightboxImg.style.opacity = '1';
-        };
+        probe.onload = showStill;
+        probe.onerror = showStill;
         probe.src = item.src;
       }, 150);
     }
@@ -359,6 +459,9 @@
       if (!isOpen) return;
       busy = true;
       isOpen = false;
+      swapRequest++;
+      window.clearTimeout(swapTimer);
+      hideVideo();
 
       const item = items[current];
       const end = item.img.getBoundingClientRect();
@@ -400,6 +503,12 @@
     lightboxClose?.addEventListener('click', closeLightbox);
     lightboxPrev?.addEventListener('click', () => swapTo(current - 1));
     lightboxNext?.addEventListener('click', () => swapTo(current + 1));
+    lightboxPlay?.addEventListener('click', togglePlayback);
+    lightboxVideo?.addEventListener('click', togglePlayback);
+    lightboxVideo?.addEventListener('play', updatePlayLabel);
+    lightboxVideo?.addEventListener('pause', updatePlayLabel);
+    lightboxVideo?.addEventListener('ended', updatePlayLabel);
+    lightboxVideo?.addEventListener('error', hideVideo);
     lightbox.querySelector('.lightbox-backdrop')?.addEventListener('click', closeLightbox);
 
     document.addEventListener('keydown', event => {
@@ -414,7 +523,8 @@
         event.preventDefault();
         swapTo(current + 1);
       } else if (event.key === 'Tab') {
-        const focusables = [lightboxClose, lightboxPrev, lightboxNext].filter(Boolean);
+        const focusables = [lightboxClose, lightboxPlay, lightboxPrev, lightboxNext]
+          .filter(el => el && !el.hidden);
         if (!focusables.length) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
@@ -437,6 +547,7 @@
       const item = items[current];
       lightboxImg.style.transition = 'none';
       place(item);
+      if (item.video) placeVideo(item);
       lightboxImg.style.transform = 'translate(0, 0) scale(1)';
       void lightboxImg.offsetWidth;
       lightboxImg.style.transition = '';
