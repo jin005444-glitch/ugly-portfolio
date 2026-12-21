@@ -17,7 +17,7 @@ Open <http://localhost:5180/>. Keep the terminal open while you work.
 | File | What it controls |
 | --- | --- |
 | `index.html` | Home page: hero, six selected works, practice, about summary, contact call-to-action, footer |
-| `Work.html` | Archive page: Fresh Bite case study and the full 39-piece lightbox archive |
+| `Work.html` | Archive page: Fresh Bite case study and the full 42-piece lightbox archive |
 | `About.html` | The eight-chapter record |
 | `Contact.html` | Direct contact links and the project brief form |
 | `css/wall.css` | Every visual style, colour, type size, spacing and breakpoint |
@@ -53,8 +53,21 @@ The archive on `Work.html` is the source of truth. Each piece is one `.work-item
 
 - Copy an existing block and change `data-title`, `data-tag`, `aria-label`, `src`, `alt`, `width` and `height`.
 - Use the image's real pixel dimensions in `width` and `height`.
-- The visible gallery numbers, lightbox count and the `39` on the home/about pages update automatically from the number of `.work-trigger` buttons.
+- The visible gallery numbers, lightbox count and the `42` on the home/about pages update automatically from the number of `.work-trigger` buttons.
 - If you remove a work, also update any CV or application text that states the total.
+
+For a looping video, keep the poster image in `.work-media`, add `data-video="Images/3d/file.mp4"` to the button, and add the `work-trigger--video` and `work-media--video` classes. The poster is what shows without JavaScript or with reduced motion; the viewer fades the loop over it and offers a Play/Pause button.
+
+```html
+<button class="work-trigger work-trigger--video" type="button" data-title="Title" data-tag="3D motion" data-video="Images/3d/file.mp4" aria-label="Open Title — 3D motion">
+  <span class="work-media work-media--video">
+    <img src="Images/3d/poster.jpg" alt="Describe the work" width="1920" height="1080" loading="lazy" decoding="async">
+    <span class="view" aria-hidden="true">&#9654;&#xFE0E;</span>
+  </span>
+  <span class="work-text"><span class="work-title">Title</span></span>
+  <span class="work-open" aria-hidden="true">&#8599;</span>
+</button>
+```
 
 Home cards are a different, shorter block in `index.html`:
 
@@ -117,7 +130,7 @@ The site is published from the `main` branch of `jin005444-glitch/ugly-portfolio
    - `js/`: `script.js`, `motion.js`
    - `fonts/`: the font files
    - `vendor/gsap/`: `gsap.min.js`, `ScrollTrigger.min.js`
-   - `Images/`: images, plus `Images/tex/` for the home thumbnails
+   - `Images/`: images, plus `Images/tex/` for the home thumbnails and `Images/3d/` for the 3D stills and loops
 5. Use a short commit summary, for example `Update work captions`.
 6. Commit directly to `main`, wait for the Pages build, then hard-refresh the live site.
 
@@ -126,6 +139,6 @@ Do **not** upload local QA files, screenshots, `shots/`, `art/`, `models/` or th
 ## Keep these facts consistent
 
 - Three years of design experience.
-- 39 pieces in the archive (11 Fresh Bite tiles plus 28 gallery pieces).
+- 42 pieces in the archive (11 Fresh Bite tiles plus 31 gallery pieces, including two 3D motion loops).
 - Game development is currently being studied, alongside the design practice.
 - The CV and portfolio should state the same totals and disciplines.
