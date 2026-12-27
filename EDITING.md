@@ -17,7 +17,7 @@ Open <http://localhost:5180/>. Keep the terminal open while you work.
 | File | What it controls |
 | --- | --- |
 | `index.html` | Home page: hero, six selected works, practice, about summary, contact call-to-action, footer |
-| `Work.html` | Archive page: Fresh Bite case study and the full 42-piece lightbox archive |
+| `Work.html` | Archive page: Fresh Bite case study and the full 41-piece lightbox archive |
 | `About.html` | The eight-chapter record |
 | `Contact.html` | Direct contact links and the project brief form |
 | `css/wall.css` | Every visual style, colour, type size, spacing and breakpoint |
@@ -53,7 +53,7 @@ The archive on `Work.html` is the source of truth. Each piece is one `.work-item
 
 - Copy an existing block and change `data-title`, `data-tag`, `aria-label`, `src`, `alt`, `width` and `height`.
 - Use the image's real pixel dimensions in `width` and `height`.
-- The visible gallery numbers, lightbox count and the `42` on the home/about pages update automatically from the number of `.work-trigger` buttons.
+- The visible gallery numbers, lightbox count and the `41` on the home/about pages update automatically from the number of `.work-trigger` buttons.
 - If you remove a work, also update any CV or application text that states the total.
 
 For a looping video, keep the poster image in `.work-media`, add `data-video="Images/3d/file.mp4"` to the button, and add the `work-trigger--video` and `work-media--video` classes. The poster is what shows without JavaScript or with reduced motion; the viewer fades the loop over it and offers a Play/Pause button.
@@ -139,6 +139,6 @@ Do **not** upload local QA files, screenshots, `shots/`, `art/`, `models/` or th
 ## Keep these facts consistent
 
 - Three years of design experience.
-- 42 pieces in the archive (11 Fresh Bite tiles plus 31 gallery pieces, including two 3D motion loops).
+- 41 pieces in the archive (10 Fresh Bite tiles plus 31 gallery pieces, including two 3D motion loops).
 - Game development is currently being studied, alongside the design practice.
 - The CV and portfolio should state the same totals and disciplines.
