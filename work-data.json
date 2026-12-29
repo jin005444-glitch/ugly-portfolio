@@ -1,0 +1,412 @@
+[
+  {
+    "title": "Fresh Bite — horizontal logo",
+    "tag": "Identity",
+    "src": "Images/fresh-horizontal-logo-4k.png",
+    "w": 4096,
+    "h": 1712,
+    "alt": "Fresh Bite horizontal wordmark in orange on forest green",
+    "tile": "feature-tile--logo",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — logo lockup",
+    "tag": "Identity",
+    "src": "Images/fresh-bite-logo.jpg",
+    "w": 2000,
+    "h": 1122,
+    "alt": "Fresh Bite logo lockup on cream with apple and orange marks",
+    "tile": "feature-tile--logo-cream",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — campaign poster",
+    "tag": "Poster",
+    "src": "Images/fresh-bite-poster.jpg",
+    "w": 1600,
+    "h": 2223,
+    "alt": "Fresh Bite campaign poster reading Little Bites, Big Smiles",
+    "tile": "feature-tile--poster",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — packaging",
+    "tag": "Packaging",
+    "src": "Images/pres.jpg",
+    "w": 3508,
+    "h": 2480,
+    "alt": "Fresh Bite packaging panel with the tagline Made to be bitten",
+    "tile": "feature-tile--pack",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — campaign key visual",
+    "tag": "Campaign",
+    "src": "Images/freshy.jpg",
+    "w": 5184,
+    "h": 3456,
+    "alt": "Fresh Bite campaign key visual: cream wordmark on olive, hands with knife and fork over a bowl of spaghetti and meatballs",
+    "tile": "feature-tile--campaign",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — watermelon can mockup",
+    "tag": "Product",
+    "src": "Images/fresh-bite-watermelon-can.jpg",
+    "w": 1080,
+    "h": 1620,
+    "alt": "Fresh Bite watermelon juice can on a pink backdrop, lit by a hard diagonal light with a long shadow",
+    "tile": "feature-tile--can-watermelon",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — can mockup",
+    "tag": "Product",
+    "src": "Images/fresh-bite-can.jpg",
+    "w": 1920,
+    "h": 1080,
+    "alt": "Fresh Bite pineapple juice can resting on ice",
+    "tile": "feature-tile--can",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — icon set",
+    "tag": "Identity",
+    "src": "Images/fresh-icon-set-4k.png",
+    "w": 3960,
+    "h": 3216,
+    "alt": "Fresh Bite app icons in cream, orange, black and forest green",
+    "tile": "feature-tile--icons",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — app icon",
+    "tag": "Identity",
+    "src": "Images/fresh-app-icon-4k.png",
+    "w": 3840,
+    "h": 3105,
+    "alt": "Fresh Bite app icon: cream apple letter e on orange",
+    "tile": "feature-tile--appicon",
+    "inFeature": true
+  },
+  {
+    "title": "Fresh Bite — colour palette",
+    "tag": "Colour",
+    "src": "Images/fresh-colour-palette-4k.png",
+    "w": 4096,
+    "h": 1070,
+    "alt": "Fresh Bite palette: forest green, black, orange, cream and deep charcoal",
+    "tile": "feature-tile--colors",
+    "inFeature": true
+  },
+  {
+    "title": "Fat",
+    "tag": "Illustration",
+    "src": "Images/fat.jpg",
+    "w": 600,
+    "h": 848,
+    "alt": "Fat — digital illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Think",
+    "tag": "Poster",
+    "src": "Images/think.jpg",
+    "w": 2479,
+    "h": 3506,
+    "alt": "Think — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Skate!",
+    "tag": "Poster",
+    "src": "Images/Skate!1.jpg",
+    "w": 736,
+    "h": 1104,
+    "alt": "Skate! — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Stop Diabetes",
+    "tag": "Campaign",
+    "src": "Images/stop%20diabistes.jpg",
+    "w": 842,
+    "h": 595,
+    "alt": "Stop Diabetes — campaign poster",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Glass Brick",
+    "tag": "3D render",
+    "src": "Images/3d/glass-brick.jpg",
+    "w": 1440,
+    "h": 1440,
+    "alt": "3D render of a transparent glass 2x2 brick with four round studs on a black background",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Liquid Fight",
+    "tag": "Poster",
+    "src": "Images/Liquid%20fighT.jpg",
+    "w": 596,
+    "h": 842,
+    "alt": "Liquid Fight — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Madara / Brutalism",
+    "tag": "Digital art",
+    "src": "Images/madara%20brutalism.jpg",
+    "w": 2480,
+    "h": 3508,
+    "alt": "Madara Brutalism — digital art",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Bee",
+    "tag": "Illustration",
+    "src": "Images/bee.jpg",
+    "w": 743,
+    "h": 960,
+    "alt": "Bee — illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Watermelon",
+    "tag": "Illustration",
+    "src": "Images/watermelon.jpg",
+    "w": 3512,
+    "h": 2491,
+    "alt": "Watermelon — illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "My Input",
+    "tag": "Editorial",
+    "src": "Images/3%2C%20My%20Input.jpg",
+    "w": 2475,
+    "h": 3568,
+    "alt": "My Input — editorial layout",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Sword in the Stone",
+    "tag": "Illustration",
+    "src": "Images/sword%20stone.png",
+    "w": 860,
+    "h": 1080,
+    "alt": "Sword in the Stone — illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Smile",
+    "tag": "Poster",
+    "src": "Images/SMILE.jpg",
+    "w": 736,
+    "h": 1104,
+    "alt": "Smile — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Fatham",
+    "tag": "Poster",
+    "src": "Images/FATHAM.jpg",
+    "w": 595,
+    "h": 848,
+    "alt": "Fatham — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Trust",
+    "tag": "Poster",
+    "src": "Images/TRUST.jpg",
+    "w": 595,
+    "h": 845,
+    "alt": "Trust — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Felt Donut Loop",
+    "tag": "3D motion",
+    "src": "Images/3d/felt-donut-loop-poster.jpg",
+    "w": 1080,
+    "h": 1080,
+    "alt": "3D render of a pink felt donut with fuzzy wool texture and pastel sprinkles on a dark background",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Death",
+    "tag": "Poster",
+    "src": "Images/death.jpg",
+    "w": 736,
+    "h": 1308,
+    "alt": "Death — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Applioo",
+    "tag": "Poster",
+    "src": "Images/applioo2.jpg",
+    "w": 2480,
+    "h": 3508,
+    "alt": "Applioo — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Mango Illustration",
+    "tag": "Illustration",
+    "src": "Images/mango%20preserve.jpg",
+    "w": 595,
+    "h": 842,
+    "alt": "Mango Illustration — illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Skull Poster",
+    "tag": "Poster",
+    "src": "Images/skull%20POSTER.jpg",
+    "w": 2953,
+    "h": 4370,
+    "alt": "Skull Poster — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Bug",
+    "tag": "Poster",
+    "src": "Images/BUG.jpg",
+    "w": 842,
+    "h": 595,
+    "alt": "Bug — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Cookie",
+    "tag": "Packaging",
+    "src": "Images/cookie.jpg",
+    "w": 1748,
+    "h": 2480,
+    "alt": "Cookie — packaging design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Untitled Study",
+    "tag": "Graphic study",
+    "src": "Images/download-(15).jpg",
+    "w": 842,
+    "h": 595,
+    "alt": "Untitled Study — graphic study",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Down",
+    "tag": "Poster",
+    "src": "Images/Down.jpg",
+    "w": 595,
+    "h": 842,
+    "alt": "Down — poster design",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Whales",
+    "tag": "Illustration",
+    "src": "Images/whales.jpg",
+    "w": 2667,
+    "h": 3296,
+    "alt": "Whales — illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Ali",
+    "tag": "Portrait",
+    "src": "Images/Ali.jpg",
+    "w": 720,
+    "h": 738,
+    "alt": "Ali — portrait illustration",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Skateboard Loop",
+    "tag": "3D motion",
+    "src": "Images/3d/skateboard-loop-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "alt": "3D render of a floating skateboard with an illustrated eye and mountain landscape on the deck, against a dark studio background",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Space Art",
+    "tag": "Digital art",
+    "src": "Images/space%20art2.jpg",
+    "w": 844,
+    "h": 598,
+    "alt": "Space Art — digital art",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Cover Magazine",
+    "tag": "Editorial",
+    "src": "Images/cover%20magazine2.jpg",
+    "w": 2480,
+    "h": 3508,
+    "alt": "Cover Magazine — editorial cover",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Cover Back",
+    "tag": "Editorial",
+    "src": "Images/COVER%20BACK2.jpg",
+    "w": 2480,
+    "h": 3508,
+    "alt": "Cover Back — editorial spread",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Pizza Typo",
+    "tag": "Typography",
+    "src": "Images/pizza%20typo.jpg",
+    "w": 2476,
+    "h": 3508,
+    "alt": "Pizza Typo — typographic poster",
+    "tile": null,
+    "inFeature": true
+  },
+  {
+    "title": "Soda Can Mockup v6",
+    "tag": "Product",
+    "src": "Images/sodacanicemock_v6_close.png",
+    "w": 720,
+    "h": 540,
+    "alt": "Soda can mockup v6 — close-up",
+    "tile": null,
+    "inFeature": true
+  }
+]
