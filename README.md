@@ -8,7 +8,7 @@ vendored locally. Publish by serving the repository root.
 ## Pages
 
 - `index.html` — home
-- `Work.html` — gallery and the Fresh Bite brand case study
+- `Work.html` — gallery and the Fresh Bite case study
 - `About.html` — practice and biography
 - `Contact.html` — contact details
 
@@ -20,7 +20,7 @@ vendored locally. Publish by serving the repository root.
 - `js/motion.js` — GSAP scroll effects and the print-proof progress rule
 - `vendor/gsap/` — pinned GSAP and ScrollTrigger
 - `fonts/` — type files
-- `Images/` — artwork and brand assets
+- `Images/` — artwork and image assets
 
 ## Local preview
 

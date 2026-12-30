@@ -24,7 +24,7 @@ Open <http://localhost:5180/>. Keep the terminal open while you work.
 | `css/fonts.css` | Self-hosted Panchang, Satoshi and Syncopate |
 | `js/script.js` | Menu, page transitions, work counts, lightbox, index view, clocks and form validation |
 | `js/motion.js` | Scroll motion and the reduced-motion switch |
-| `Images/` | All artwork and brand images |
+| `Images/` | All artwork and image files |
 
 ## Common edits
 

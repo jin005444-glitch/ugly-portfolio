@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Body specimen</title>
+<style>
+  @font-face { font-family: 'Frogs Dream'; src: url('fonts/frogs-dream.otf'); }
+  @font-face { font-family: 'Panchang'; src: url('fonts/panchang-500.woff2'); font-weight: 500; }
+  @font-face { font-family: 'Satoshi'; src: url('fonts/satoshi-400.woff2'); }
+  @font-face { font-family: 'Instrument Serif'; src: url('fonts/instrument-serif-normal.woff2'); }
+  @font-face { font-family: 'Chronex'; src: url('fonts/chronex.otf'); }
+  body { margin: 0; background: #171614; color: #ece6da; }
+  .row { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1.3rem 1.5rem; border-bottom: 1px solid rgba(236,230,218,.14); }
+  .name { font: 400 .6rem/1.5 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #a49d8f; }
+  p { margin: 0; font-size: 17px; line-height: 1.6; max-width: 58ch; }
+  .label { font: 400 .6rem/1.4 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #a49d8f; margin-top: .9rem; }
+</style>
+</head>
+<body>
+  <div class="row"><div class="name">Satoshi 400</div><div><p style="font-family:Satoshi">The working archive of Thomas Kadima. Posters, illustration and 3D for people who need to be noticed, made in Nairobi and shipped anywhere. Each piece here was built from a brief, not a mood board.</p></div></div>
+  <div class="row"><div class="name">Panchang 500</div><div><p style="font-family:Panchang; font-weight:500">The working archive of Thomas Kadima. Posters, illustration and 3D for people who need to be noticed, made in Nairobi and shipped anywhere. Each piece here was built from a brief, not a mood board.</p></div></div>
+  <div class="row"><div class="name">Frogs Dream</div><div><p style="font-family:'Frogs Dream'">The working archive of Thomas Kadima. Posters, illustration and 3D for people who need to be noticed, made in Nairobi and shipped anywhere. Each piece here was built from a brief, not a mood board.</p></div></div>
+  <div class="row"><div class="name">Instrument Serif</div><div><p style="font-family:'Instrument Serif'; font-size:18px">The working archive of Thomas Kadima. Posters, illustration and 3D for people who need to be noticed, made in Nairobi and shipped anywhere. Each piece here was built from a brief, not a mood board.</p></div></div>
+  <div class="row"><div class="name">Wall label test</div><div>
+    <div style="font-family:Chronex; font-size:34px; line-height:.95; text-transform:uppercase">Fresh Bite</div>
+    <div style="font-family:Chronex; font-size:22px; margin-top:.5rem; color:#cfc7b8">Identity and illustration, 2026</div>
+    <div class="label">Fig. 01 — Nairobi</div>
+  </div></div>
+</body>
+</html>
