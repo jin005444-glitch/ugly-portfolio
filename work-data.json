@@ -30,12 +30,12 @@
     "inFeature": true
   },
   {
-    "title": "Fresh Bite — packaging",
-    "tag": "Packaging",
+    "title": "Fresh Bite — label illustration",
+    "tag": "Illustration",
     "src": "Images/pres.jpg",
     "w": 3508,
     "h": 2480,
-    "alt": "Fresh Bite packaging panel with the tagline Made to be bitten",
+    "alt": "Fresh Bite label illustration with the tagline Made to be bitten",
     "tile": "feature-tile--pack",
     "inFeature": true
   },
@@ -301,11 +301,11 @@
   },
   {
     "title": "Cookie",
-    "tag": "Packaging",
+    "tag": "Illustration",
     "src": "Images/cookie.jpg",
     "w": 1748,
     "h": 2480,
-    "alt": "Cookie — packaging design",
+    "alt": "Cookie — illustration",
     "tile": null,
     "inFeature": true
   },
